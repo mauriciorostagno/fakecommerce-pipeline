@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fact_revenue
+    description: "Hecho financiero enfocado en métricas de ingresos y márgenes."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: gross_amount
+      - name: net_amount
+      - name: margin_estimation

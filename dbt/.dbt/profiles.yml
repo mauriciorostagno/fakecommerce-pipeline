@@ -1,0 +1,13 @@
+# Las credenciales salen del entorno. Ver .env.example en la raiz del repo.
+fakecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'host.docker.internal') }}"
+      user: "{{ env_var('POSTGRES_USER', 'postgres') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'airflow') }}"
+      schema: raw
+      threads: 4

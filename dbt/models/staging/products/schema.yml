@@ -1,0 +1,107 @@
+version: 2
+
+models:
+
+  - name: stg_products
+    description: "Clean and standardized staging model for core product data."
+    columns:
+      - name: id
+        description: "Primary key for products."
+        tests:
+          - not_null
+          - unique
+
+      - name: title
+        description: "Product title."
+
+      - name: description
+        description: "Full description of the product."
+
+      - name: category
+        description: "Product category."
+
+      - name: brand
+        description: "Brand of the product."
+
+      - name: price
+        description: "Numeric product price."
+        tests:
+          - not_null
+
+      - name: discountpercentage
+        description: "Discount applied to the product."
+
+      - name: rating
+        description: "Average rating."
+
+      - name: stock
+        description: "Available inventory."
+
+      - name: created_at
+        description: "Creation timestamp."
+
+      - name: updated_at
+        description: "Last update timestamp."
+
+
+  - name: stg_product_tags
+    description: "One row per product and tag."
+    columns:
+      - name: product_id
+        description: "Foreign key to stg_products.id."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: id
+
+      - name: tag
+        description: "Tag associated with the product."
+        tests:
+          - not_null
+
+
+  - name: stg_product_dimensions
+    description: "Width, height, and depth extracted from dimensions JSON."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: id
+
+      - name: width
+        description: "Width value."
+
+      - name: height
+        description: "Height value."
+
+      - name: depth
+        description: "Depth value."
+
+
+  - name: stg_product_reviews
+    description: "Normalized reviews extracted from reviews JSON field."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: id
+
+      - name: rating
+        description: "Review rating by user."
+
+      - name: comment
+        description: "Text comment."
+
+      - name: reviewer_name
+        description: "Name of the reviewer."
+
+      - name: reviewer_email
+        description: "Email of the reviewer."
+
+      - name: review_date
+        description: "Timestamp of the review."

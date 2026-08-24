@@ -1,0 +1,6 @@
+psycopg2-binary
+pandas
+requests
+dbt-core==1.5.0
+dbt-postgres==1.5.0
+

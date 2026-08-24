@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: "Dimensión de productos enriquecida con tags, imágenes, ratings y dimensiones."
+    columns:
+      - name: product_id
+        description: "Identificador natural del producto."
+        tests:
+          - unique
+          - not_null
+      - name: title
+        tests:
+          - not_null
+      - name: category
+      - name: brand
+      - name: final_rating
+      - name: total_reviews
+      - name: tags
+      - name: image_urls
+
+  - name: dim_customers
+    description: "Dimensión de clientes."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+      - name: address_country
+
+  - name: fact_sales
+    description: "Hecho detallado de ventas (items del carrito)."
+    columns:
+      - name: cart_id
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: quantity
+      - name: gross_amount
+      - name: net_amount

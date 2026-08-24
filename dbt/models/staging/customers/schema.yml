@@ -1,0 +1,53 @@
+version: 2
+
+models:
+
+  - name: stg_customers
+    description: "Clean and standardized staging model for customer data."
+    columns:
+      - name: id
+        description: "Primary key for customers."
+        tests:
+          - not_null
+          - unique
+
+      - name: first_name
+        description: "Customer first name."
+
+      - name: last_name
+        description: "Customer last name."
+
+      - name: email
+        description: "Customer email address."
+        tests:
+          - not_null
+
+      - name: phone
+        description: "Customer phone number."
+
+      - name: age
+        description: "Customer age."
+
+      - name: gender
+        description: "Customer gender."
+
+      - name: address_street
+        description: "Street extracted from address JSON."
+
+      - name: address_city
+        description: "City extracted from address JSON."
+
+      - name: address_state
+        description: "State extracted from address JSON."
+
+      - name: address_postal_code
+        description: "Postal code extracted from address JSON."
+
+      - name: address_country
+        description: "Country extracted from address JSON."
+
+      - name: created_at
+        description: "Creation timestamp."
+
+      - name: updated_at
+        description: "Last update timestamp."

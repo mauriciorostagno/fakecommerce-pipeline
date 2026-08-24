@@ -1,0 +1,45 @@
+version: 2
+
+models:
+
+  - name: stg_carts
+    description: "Normalized staging model for carts and their product line items."
+    columns:
+      - name: cart_id
+        description: "Unique ID of the cart."
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: "Foreign key to stg_customers.id."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: id
+
+      - name: total
+        description: "Total amount before discounts."
+
+      - name: discounted_total
+        description: "Final total after discounts."
+
+      - name: total_products
+        description: "Number of distinct products in the cart."
+
+      - name: total_quantity
+        description: "Total quantity of all products."
+
+      #- name: product_id
+      #  description: "Foreign key to a product."
+      #  tests:
+      #    - not_null
+
+      - name: product_price
+        description: "Unit price of the product."
+
+      - name: product_quantity
+        description: "Quantity of this product in the cart."
+
+      - name: product_total
+        description: "Subtotal for this product."

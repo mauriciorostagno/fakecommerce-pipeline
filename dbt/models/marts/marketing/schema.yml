@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fact_product_popularity
+    description: "Hecho de popularidad del producto con ventas acumuladas."
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: total_units_sold
+        tests:
+          - not_null
+      - name: unique_buyers
+      - name: total_revenue_generated
